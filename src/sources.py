@@ -52,6 +52,21 @@ def details(daily):
         prefix,url="days","https://theipolist.in/data/ipos/"
     else:
         rows=json.loads((RAW/"index.json").read_bytes())["issues"]
+        if "prices" in __import__("sys").argv:
+            (RAW/"prices").mkdir(exist_ok=True)
+            with requests.Session() as session:
+                for r in sorted(rows,key=lambda x: (x["board"]!="mainboard",str(x["listing"]))):
+                    sym=r.get("symbol")
+                    if not sym or not re.fullmatch("[A-Za-z0-9&_-]+",sym) or r['offer_type']!='ipo' or not '2018'<=str(r['listing'])<='2026-12-14':continue
+                    file=RAW/"issues"/(r["slug"]+".json")
+                    ids=json.loads(file.read_bytes()).get("symbols",{}) if file.is_file() else {}
+                    board="BSE" if "bse" in ids and "nse" not in ids else "NSE"
+                    suffix="BO" if board=="BSE" else "NS"
+                    name="prices/"+sym+"_"+suffix+".parquet"
+                    if not (RAW/name).exists():
+                        if get(name,BASE+f"aswinv90/indian-market-historical-data/main/data/{board}/{sym}_{suffix}.parquet",session) is False:break
+                        time.sleep(.45)
+            return
         todo=[r["slug"] for r in sorted(rows,key=lambda x:("2020"<=str(x["listing"])<="2026-10-06",x['board']!='mainboard',str(x["listing"]))) if r['offer_type']=='ipo' and '2018'<=str(r['listing'])<='2026-12-14']
         prefix,url="issues","https://ipos.markets/data/issue/"
     (RAW/prefix).mkdir(exist_ok=True)
