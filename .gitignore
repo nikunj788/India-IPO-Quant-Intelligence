@@ -16,5 +16,6 @@ tmp/
 .ipynb_checkpoints/
 dashboard/local*
 reports/*.pdf
+!reports/learning_handbook.pdf
 *.zip
 *.bundle

@@ -1,0 +1,20 @@
+[project]
+name = "india-ipo-quant-intelligence"
+version = "1.0.0"
+description = "Historical Indian IPO price discovery research"
+requires-python = ">=3.11"
+dynamic = ["dependencies"]
+
+[tool.setuptools]
+packages = ["src","api"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --cov=src.features --cov=src.math_finance --cov=src.study --cov=src.regimes --cov=src.deep --cov-report=term-missing --cov-fail-under=85"
+filterwarnings = ["ignore:.*was deprecated in version 1.10.*:FutureWarning"]
+
+[tool.ruff]
+line-length = 104

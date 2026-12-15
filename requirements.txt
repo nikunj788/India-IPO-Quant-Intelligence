@@ -17,3 +17,4 @@ pymupdf>=1.25
 nbclient>=0.10
 ipykernel>=6
 ruff>=0.9
+torch>=2.6
